@@ -35,6 +35,8 @@ class Unit
         xValue = _xValue;
         yValue = _yValue;
         combatSide = _combatSide;
+        faction = _faction;
+        size = _size;
     }
 
     int MakeAttack()
@@ -51,5 +53,7 @@ class Unit
         }
         return Damage;
     }
+
+   
 
 }
