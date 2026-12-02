@@ -1,8 +1,11 @@
 using System.ComponentModel;
 using System.Globalization;
 using System.Net.WebSockets;
+using System.Numerics;
 using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 using System.Security.Cryptography.X509Certificates;
+using System.Xml.Serialization;
 
 class Unit
 {
@@ -11,7 +14,8 @@ class Unit
     private Weapon _equpiedWeapon;
     private int _attackNumber;
     private Unit _target;
-    private int _distanceFromTarget;
+    private double _distanceFromTarget;
+    
     private int _speed;
     private int _health;
     private double _xValue;
@@ -23,7 +27,7 @@ class Unit
     private string _combatSide;
     private Game _gameQuery;
 
-    private Random random = new Random();
+    private Random _random = new Random();
 
     private string _army;
 
@@ -47,7 +51,7 @@ class Unit
         int Damage = 0;
         for(int i = _attackNumber*_numberOfSoldiers; i == 0; i--)
         {
-            int result = random.Next(1,21);
+            int result = _random.Next(1,21);
             if(result+_equpiedWeapon.GetDamage() > _target._armorClass)
             {
                 Damage += 1;
@@ -62,14 +66,34 @@ class Unit
         return _xValue;
     }
 
-    Double getyValue()
+    public Double getyValue()
     {
         return _yValue;
     }
 
-    Unit Picktarget()
+    public double Getdistance(Unit check)
     {
-        
+        double x = check.getxValue() - _xValue;
+        double y = check.getyValue() - _yValue;
+        return Math.Sqrt((x*x) + (y*y));
+    }
+
+    public void Picktarget()
+    {
+        List<Unit> options = [];
+        if(_army == "army1")
+        {
+            foreach(Unit u in _gameQuery.GetArmy(_army))
+            {
+                if(Getdistance(u) < _speed*_equpiedWeapon.GetRange())
+                {
+                    options.Add(u);
+                }
+            }
+        }
+        int index = options.Count();
+        int choice = _random.Next(0, index+1);
+        _target = options[choice];
     }
 
    
