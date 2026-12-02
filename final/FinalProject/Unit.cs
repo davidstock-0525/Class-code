@@ -8,35 +8,48 @@ class Unit
 {
     private string _name;
     private int _armorClass;
-    private Weapon _primaryWeapon;
+    private Weapon _equpiedWeapon;
     private int _attackNumber;
     private Unit _target;
     private int _distanceFromTarget;
     private int _speed;
     private int _health;
     private double _xValue;
-    private List<double> _additionalSoldiersx;
     private double _yValue;
-    private List<double> _additionalSoldiersy;
+
     private string _faction;
     private int _numberOfSoldiers;
     private int _size;
     private string _combatSide;
 
+    private Random random = new Random();
+
     public Unit(string name, int armorClass, Weapon primaryWeapon, int attackNumber, int speed, int health, string faction,
-    int numberOfSoldiers, int size, string combateSide)
+    int numberOfSoldiers, int size, string combatSide, double xValue, double yValue)
     {
-        if (_combatSide == "West")
+        name = _name;
+        armorClass = _armorClass;
+        attackNumber = _attackNumber;
+        speed = _speed;
+        health = _health;
+        xValue = _xValue;
+        yValue = _yValue;
+        combatSide = _combatSide;
+    }
+
+    int MakeAttack()
+    {
+        int Damage = 0;
+        for(int i = _attackNumber*_numberOfSoldiers; i == 0; i--)
         {
-            Random random = new Random();
-            _xValue = random.Next(-24, -1);
-            _yValue = random.Next(24, -24);
-            for (_numberOfSoldiers)
+            int result = random.Next(1,21);
+            if(result+_equpiedWeapon.GetDamage() > _target._armorClass)
             {
-                _additionalSoldiersx.Add(_xValue);
-                _xValue =
+                Damage += 1;
             }
+
         }
+        return Damage;
     }
 
 }

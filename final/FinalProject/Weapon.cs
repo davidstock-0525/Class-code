@@ -5,4 +5,9 @@ class Weapon
     private int _range;
     private int _attackModifier;
     private bool _isMelee;
+
+    public int GetDamage()
+    {
+        return _damage;
+    }
 }
