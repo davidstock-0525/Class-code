@@ -21,8 +21,11 @@ class Unit
     private int _numberOfSoldiers;
     private int _size;
     private string _combatSide;
+    private Game _gameQuery;
 
     private Random random = new Random();
+
+    private string _army;
 
     public Unit(string name, int armorClass, Weapon primaryWeapon, int attackNumber, int speed, int health, string faction,
     int numberOfSoldiers, int size, string combatSide, double xValue, double yValue)
@@ -52,6 +55,21 @@ class Unit
 
         }
         return Damage;
+    }
+
+    Double getxValue()
+    {
+        return _xValue;
+    }
+
+    Double getyValue()
+    {
+        return _yValue;
+    }
+
+    Unit Picktarget()
+    {
+        
     }
 
    
