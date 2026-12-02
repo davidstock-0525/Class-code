@@ -15,6 +15,7 @@ class Unit
     private int _attackNumber;
     private Unit _target;
     private double _distanceFromTarget;
+    private double _distanceFromObjective;
     
     private int _speed;
     private int _health;
@@ -31,6 +32,9 @@ class Unit
 
     private string _army;
 
+    private string _action;
+    private List<string> _actions = ["Attack", "Manuver", "Mission"];
+
     public Unit(string name, int armorClass, Weapon primaryWeapon, int attackNumber, int speed, int health, string faction,
     int numberOfSoldiers, int size, string combatSide, double xValue, double yValue)
     {
@@ -46,13 +50,13 @@ class Unit
         size = _size;
     }
 
-    int MakeAttack()
+    int MakeAttack(Unit PoorSop)
     {
         int Damage = 0;
         for(int i = _attackNumber*_numberOfSoldiers; i == 0; i--)
         {
             int result = _random.Next(1,21);
-            if(result+_equpiedWeapon.GetDamage() > _target._armorClass)
+            if(result+_equpiedWeapon.GetDamage() > PoorSop._armorClass)
             {
                 Damage += 1;
             }
@@ -78,14 +82,56 @@ class Unit
         return Math.Sqrt((x*x) + (y*y));
     }
 
-    public void Picktarget()
+    public void Picktarget(List<Unit> enemy)
+    {
+        int index = enemy.Count();
+        int choice = _random.Next(0, index+1);
+        _target = enemy[choice];
+    }
+
+    public void MoveTowardsTarget()
+    {
+        double distance = Getdistance(_target);
+
+        if (distance == 0)
+        {
+            return;
+        }
+
+        double xDistance = _target.getxValue() - _xValue;
+        double yDistance = _target.getyValue() - _yValue;
+
+        double movementPercentage = Math.Min(_speed / distance, 1.0);
+
+        double xMovement = xDistance * movementPercentage;
+        double yMovement = yDistance * movementPercentage;
+
+        _xValue += xMovement;
+        _yValue += yMovement;
+    }   
+
+    public void PickAction()
+    {
+        if(_action == null)
+        {
+           int choice = _random.Next(0,4); 
+           _action = _actions[choice];
+        }
+        else if(_action == "attack")
+        {
+            Picktarget();
+
+        }
+    }
+
+    public void AttackOfOpertunity()
     {
         List<Unit> options = [];
         if(_army == "army1")
         {
             foreach(Unit u in _gameQuery.GetArmy(_army))
             {
-                if(Getdistance(u) < _speed*_equpiedWeapon.GetRange())
+                if(Getdistance(u) < _equpiedWeapon.GetRange())
                 {
                     options.Add(u);
                 }
@@ -93,7 +139,7 @@ class Unit
         }
         int index = options.Count();
         int choice = _random.Next(0, index+1);
-        _target = options[choice];
+        MakeAttack(options[choice]);
     }
 
    
