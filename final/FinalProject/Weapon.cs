@@ -10,4 +10,9 @@ class Weapon
     {
         return _damage;
     }
+
+    public int GetRange()
+    {
+        return _range;
+    }
 }
