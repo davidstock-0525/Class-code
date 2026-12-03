@@ -1,6 +1,16 @@
 class Objective
 {
     private int _size;
-    private int _xValue;
-    private int _yValue;
+    private double _xValue;
+    private double _yValue;
+
+    public double getxValue()
+    {
+        return _xValue;
+    }
+
+    public double getyValue()
+    {
+        return _yValue;
+    }
 }

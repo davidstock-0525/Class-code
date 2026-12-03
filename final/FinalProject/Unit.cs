@@ -82,6 +82,14 @@ class Unit
         return Math.Sqrt((x*x) + (y*y));
     }
 
+    public double GetDistanceToMission(Objective check)
+    {
+        double x = check.getxValue()-_xValue;
+        double y = check.getyValue()-_yValue;
+        return Math.Sqrt((x*x)+(y*y));
+    }
+
+
     public void Picktarget(List<Unit> enemy)
     {
         int index = enemy.Count();
@@ -108,7 +116,28 @@ class Unit
 
         _xValue += xMovement;
         _yValue += yMovement;
-    }   
+    } 
+
+    public void MoveTowardsMission()
+    {
+        double distance = GetDistanceToMission(_gameQuery.ObjectiveQuery());
+
+        if (distance == 0)
+        {
+            return;
+        }
+
+        double xDistance = _target.getxValue() - _xValue;
+        double yDistance = _target.getyValue() - _yValue;
+
+        double movementPercentage = Math.Min(_speed / distance, 1.0);
+
+        double xMovement = xDistance * movementPercentage;
+        double yMovement = yDistance * movementPercentage;
+
+        _xValue += xMovement;
+        _yValue += yMovement;
+    }  
 
     public void PickAction()
     {
@@ -119,16 +148,35 @@ class Unit
         }
         else if(_action == "attack")
         {
-            Picktarget();
-
+            Picktarget(_gameQuery.GetArmy(_army));
+            MoveTowardsTarget();
+        }
+        else if(_action == "mission")
+        {
+            if(GetDistanceToMission(_gameQuery.ObjectiveQuery()) == 0)
+            {
+                return;
+            }
+            else
+            {
+                MoveTowardsMission();
+            }
+        }
+        else
+        {
+            if(_army == "army1")
+            {
+                _xValue = _xValue - _speed;
+            }
+            else
+            {
+                _xValue = _xValue + _speed;
+            }
         }
     }
-
     public void AttackOfOpertunity()
     {
         List<Unit> options = [];
-        if(_army == "army1")
-        {
             foreach(Unit u in _gameQuery.GetArmy(_army))
             {
                 if(Getdistance(u) < _equpiedWeapon.GetRange())
@@ -136,7 +184,6 @@ class Unit
                     options.Add(u);
                 }
             }
-        }
         int index = options.Count();
         int choice = _random.Next(0, index+1);
         MakeAttack(options[choice]);
