@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Net.WebSockets;
 using System.Numerics;
@@ -7,7 +8,7 @@ using System.Runtime.InteropServices;
 using System.Security.Cryptography.X509Certificates;
 using System.Xml.Serialization;
 
-class Unit
+abstract class Unit
 {
     private string _name;
     private int _armorClass;
@@ -189,6 +190,28 @@ class Unit
         MakeAttack(options[choice]);
     }
 
-   
+    public bool CheckSafeMove()
+    {
+        bool Safe = true;
+        foreach(Unit u in _gameQuery.GetArmy(_army))
+        {
+            double check = u.Getdistance(u);
+            if(check == 0)
+            {
+                Safe =  false;
+            }
+        }
+        return Safe;
+    }
+
+    public abstract void LoseSoldier();
+
+    public void takedamage(int Damage)
+    {
+        _health = _health-Damage;
+    }
+
+    public abstract string PickAttackType();
+
 
 }
