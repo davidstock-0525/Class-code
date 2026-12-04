@@ -15,4 +15,14 @@ class Weapon
     {
         return _range;
     }
+
+    public bool GetMelee()
+    {
+        return _isMelee;
+    }
+
+    public int GetModifier()
+    {
+        return _attackModifier;
+    }
 }
