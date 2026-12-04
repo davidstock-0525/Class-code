@@ -6,6 +6,14 @@ class Weapon
     private int _attackModifier;
     private bool _isMelee;
 
+    public Weapon(string name, int damage, int range, int attackmodifier, bool isMelee)
+    {
+        _name = name;
+        _damage = damage;
+        _range = range;
+        _attackModifier = attackmodifier;
+        _isMelee = isMelee;
+    }
     public int GetDamage()
     {
         return _damage;

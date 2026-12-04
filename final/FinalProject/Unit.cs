@@ -19,15 +19,17 @@ abstract class Unit
     private double _distanceFromObjective;
     
     private int _speed;
-    private int _health;
+    private int _damageTaken;
     private double _xValue;
     private double _yValue;
 
     private string _faction;
     private int _numberOfSoldiers;
+
+    private int _healthperunit;
     private int _size;
     private string _combatSide;
-    private Game _gameQuery;
+    protected Game _gameQuery;
 
     private Random _random = new Random();
 
@@ -36,17 +38,26 @@ abstract class Unit
     private string _action;
     private List<string> _actions = ["Attack", "Manuver", "Mission"];
 
-    public Unit(string name, int armorClass, Weapon primaryWeapon, int attackNumber, int speed, int health, string faction,
-    int numberOfSoldiers, int size, string combatSide, double xValue, double yValue)
+
+    public Unit(string name, int armorClass, int healthperunit, int attackNumber, int speed, string faction,
+    int numberOfSoldiers, int size)
     {
         name = _name;
+        _healthperunit = healthperunit;
         armorClass = _armorClass;
         attackNumber = _attackNumber;
         speed = _speed;
-        health = _health;
-        xValue = _xValue;
-        yValue = _yValue;
-        combatSide = _combatSide;
+        _damageTaken = 0;
+        if(_army == "army1")
+        {
+            _combatSide = "left";
+        }
+        else _combatSide = "right";
+        if(_combatSide == "left")
+            _xValue = _random.Next(-24, 1);
+        else
+            _xValue = _random.Next(0, 25);
+        _yValue = _random.Next(-49, 48);
         faction = _faction;
         size = _size;
     }
@@ -76,7 +87,12 @@ abstract class Unit
         return _yValue;
     }
 
-    public double Getdistance(Unit check)
+    public Unit GetTarget()
+    {
+        return _target;
+    }
+
+    public double Getdistancetotarget(Unit check)
     {
         double x = check.getxValue() - _xValue;
         double y = check.getyValue() - _yValue;
@@ -100,7 +116,7 @@ abstract class Unit
 
     public void MoveTowardsTarget()
     {
-        double distance = Getdistance(_target);
+        double distance = Getdistancetotarget(_target);
 
         if (distance == 0)
         {
@@ -180,7 +196,7 @@ abstract class Unit
         List<Unit> options = [];
             foreach(Unit u in _gameQuery.GetArmy(_army))
             {
-                if(Getdistance(u) < _equpiedWeapon.GetRange())
+                if(Getdistancetotarget(u) < _equpiedWeapon.GetRange())
                 {
                     options.Add(u);
                 }
@@ -195,7 +211,7 @@ abstract class Unit
         bool Safe = true;
         foreach(Unit u in _gameQuery.GetArmy(_army))
         {
-            double check = u.Getdistance(u);
+            double check = u.Getdistancetotarget(u);
             if(check == 0)
             {
                 Safe =  false;
@@ -204,14 +220,51 @@ abstract class Unit
         return Safe;
     }
 
-    public abstract void LoseSoldier();
+    public void LoseSoldier()
+    {
+        _numberOfSoldiers--;
+    }
 
     public void takedamage(int Damage)
     {
-        _health = _health-Damage;
+        for (int i = 0; i < Damage; i++)
+{
+    _damageTaken++;
+
+    if (_damageTaken == _healthperunit)
+    {
+        LoseSoldier();
+        _damageTaken = 0;
+    }
+}
+    }
+
+
+    public void SetEquipped(Weapon weapon)
+    {
+        _equpiedWeapon = weapon;
     }
 
     public abstract string PickAttackType();
+
+    public string GetAction()
+    {
+        return _action;
+    }
+
+    public bool CheckAllUnits()
+    {
+        bool touch = false;
+        foreach(Unit u in _gameQuery.GetArmy(_army))
+        {
+            double check = u.Getdistancetotarget(u);
+            if(check == 0)
+            {
+               touch = true;
+            }
+        }
+        return touch;
+    }
 
 
 }
