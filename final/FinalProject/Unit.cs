@@ -35,19 +35,20 @@ abstract class Unit
 
     private string _army;
 
-    private string _action;
+    private string _action = "Attack";
     private List<string> _actions = ["Attack", "Manuver", "Mission"];
 
 
     public Unit(string name, int armorClass, int healthperunit, int attackNumber, int speed, string faction,
-    int numberOfSoldiers, int size)
+    int numberOfSoldiers, int size, Game game)
     {
-        name = _name;
+        _name = name;
         _healthperunit = healthperunit;
-        armorClass = _armorClass;
-        attackNumber = _attackNumber;
-        speed = _speed;
+        _armorClass = armorClass;
+        _attackNumber = attackNumber;
+        _speed = speed;
         _damageTaken = 0;
+        _numberOfSoldiers = numberOfSoldiers;
         if(_army == "army1")
         {
             _combatSide = "left";
@@ -58,22 +59,29 @@ abstract class Unit
         else
             _xValue = _random.Next(0, 25);
         _yValue = _random.Next(-49, 48);
-        faction = _faction;
-        size = _size;
+        _faction = faction;
+        _size = size;
+        _gameQuery = game;
     }
 
+    public void SetArmy(string army)
+    {
+        _army = army;
+    }
     int MakeAttack(Unit PoorSop)
     {
         int Damage = 0;
-        for(int i = _attackNumber*_numberOfSoldiers; i == 0; i--)
-        {
-            int result = _random.Next(1,21);
-            if(result+_equpiedWeapon.GetDamage() > PoorSop._armorClass)
-            {
-                Damage += 1;
-            }
 
+        for (int i = 0; i < _attackNumber * _numberOfSoldiers; i++)
+        {
+            int result = _random.Next(1, 21);
+
+            if (result + _equpiedWeapon.GetModifier() > PoorSop._armorClass)
+            {
+                Damage++;
+            }
         }
+
         return Damage;
     }
 
@@ -110,7 +118,11 @@ abstract class Unit
     public void Picktarget(List<Unit> enemy)
     {
         int index = enemy.Count();
-        int choice = _random.Next(0, index+1);
+        if (enemy.Count == 0)
+        {
+            return;
+        }
+        int choice = _random.Next(0, index);
         _target = enemy[choice];
     }
 
@@ -144,8 +156,8 @@ abstract class Unit
             return;
         }
 
-        double xDistance = _target.getxValue() - _xValue;
-        double yDistance = _target.getyValue() - _yValue;
+        double xDistance = _gameQuery.ObjectiveQuery().getxValue() - _xValue;
+        double yDistance = _gameQuery.ObjectiveQuery().getyValue() - _yValue;
 
         double movementPercentage = Math.Min(speed / distance, 1.0);
 
@@ -160,15 +172,43 @@ abstract class Unit
     {
         if(_action == null)
         {
-           int choice = _random.Next(0,4); 
+           int choice = _random.Next(0,3); 
            _action = _actions[choice];
         }
-        else if(_action == "attack")
+        else if (_action == "Attack")
         {
-            Picktarget(_gameQuery.GetArmy(_army));
-            MoveTowardsTarget(_speed);
+            List<Unit> enemies = _gameQuery.GetArmy(_army);
+
+            if (enemies.Count == 0)
+                return;
+
+            // Only select a new target if necessary
+            if (_target == null || _target.IsDead() <= 0 || !enemies.Contains(_target))
+            {
+                Picktarget(enemies);
+            }
+
+            if (_target == null)
+                return;
+
+            // Determine which weapon to equip
+            PickAttackType();
+
+            double distance = Getdistancetotarget(_target);
+
+            // Check whether the target is within weapon range
+            if (distance <= _equpiedWeapon.GetRange())
+            {
+                int damage = MakeAttack(_target);
+
+                _target.takedamage(damage * _equpiedWeapon.GetDamage());
+            }
+            else
+            {
+                MoveTowardsTarget(_speed);
+            }
         }
-        else if(_action == "mission")
+        else if(_action == "Mission")
         {
             if(GetDistanceToMission(_gameQuery.ObjectiveQuery()) == 0)
             {
@@ -202,7 +242,9 @@ abstract class Unit
                 }
             }
         int index = options.Count();
-        int choice = _random.Next(0, index+1);
+        if(options.Count() == 0)
+            return;
+        int choice = _random.Next(0, options.Count);
         MakeAttack(options[choice]);
     }
 
@@ -211,7 +253,7 @@ abstract class Unit
         bool Safe = true;
         foreach(Unit u in _gameQuery.GetArmy(_army))
         {
-            double check = u.Getdistancetotarget(u);
+            double check = Getdistancetotarget(u);
             if(check == 0)
             {
                 Safe =  false;
@@ -228,15 +270,15 @@ abstract class Unit
     public void takedamage(int Damage)
     {
         for (int i = 0; i < Damage; i++)
-{
-    _damageTaken++;
+        {
+            _damageTaken++;
 
-    if (_damageTaken == _healthperunit)
-    {
-        LoseSoldier();
-        _damageTaken = 0;
-    }
-}
+            if (_damageTaken == _healthperunit)
+            {
+                LoseSoldier();
+                _damageTaken = 0;
+            }
+        }
     }
 
 
@@ -269,6 +311,11 @@ abstract class Unit
     public double GetSpeed()
     {
         return _speed;
+    }
+
+    public int IsDead()
+    {
+        return _numberOfSoldiers;
     }
 
     
