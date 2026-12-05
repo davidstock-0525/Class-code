@@ -1,0 +1,13 @@
+class IceWarrior:Unit
+{
+    Weapon _weapon1 = new Weapon("Rifle", 3, 3, 3, false);
+    Weapon _weapon2 =  new Weapon("Claw", 2, 0, 2, true);
+
+    public IceWarrior(Game game):base("Ice Warrior", 12, 2, 3, 6, "Eolian", 5, 1, game)
+    {}
+
+    public override string PickAttackType()
+    {
+        return "string";
+    }
+}

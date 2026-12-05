@@ -12,6 +12,9 @@ class Game
     private List<Unit> _coalition;
     private Random _random = new Random();
     private bool _gameOver = false;
+    private int _army1points;
+    private int _army2points;
+    private List<Cover> _cover;
 
 
     private Objective _mission;
@@ -167,7 +170,7 @@ class Game
             _gameOver = true;
             return;
         }
-}
-
-
+    }
+    public void UpdatePoints()
+    {}
 }
