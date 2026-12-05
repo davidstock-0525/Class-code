@@ -23,5 +23,4 @@ class Infantry:Unit
             return "ranged";
             }
     }
-
 }

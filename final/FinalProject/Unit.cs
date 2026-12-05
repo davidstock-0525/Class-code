@@ -114,7 +114,7 @@ abstract class Unit
         _target = enemy[choice];
     }
 
-    public void MoveTowardsTarget()
+    public void MoveTowardsTarget(double speed)
     {
         double distance = Getdistancetotarget(_target);
 
@@ -126,7 +126,7 @@ abstract class Unit
         double xDistance = _target.getxValue() - _xValue;
         double yDistance = _target.getyValue() - _yValue;
 
-        double movementPercentage = Math.Min(_speed / distance, 1.0);
+        double movementPercentage = Math.Min(speed / distance, 1.0);
 
         double xMovement = xDistance * movementPercentage;
         double yMovement = yDistance * movementPercentage;
@@ -135,7 +135,7 @@ abstract class Unit
         _yValue += yMovement;
     } 
 
-    public void MoveTowardsMission()
+    public void MoveTowardsMission(double speed)
     {
         double distance = GetDistanceToMission(_gameQuery.ObjectiveQuery());
 
@@ -147,7 +147,7 @@ abstract class Unit
         double xDistance = _target.getxValue() - _xValue;
         double yDistance = _target.getyValue() - _yValue;
 
-        double movementPercentage = Math.Min(_speed / distance, 1.0);
+        double movementPercentage = Math.Min(speed / distance, 1.0);
 
         double xMovement = xDistance * movementPercentage;
         double yMovement = yDistance * movementPercentage;
@@ -166,7 +166,7 @@ abstract class Unit
         else if(_action == "attack")
         {
             Picktarget(_gameQuery.GetArmy(_army));
-            MoveTowardsTarget();
+            MoveTowardsTarget(_speed);
         }
         else if(_action == "mission")
         {
@@ -176,7 +176,7 @@ abstract class Unit
             }
             else
             {
-                MoveTowardsMission();
+                MoveTowardsMission(_speed);
             }
         }
         else
@@ -265,6 +265,13 @@ abstract class Unit
         }
         return touch;
     }
+
+    public double GetSpeed()
+    {
+        return _speed;
+    }
+
+    
 
 
 }

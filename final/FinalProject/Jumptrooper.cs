@@ -7,7 +7,7 @@ class Jumpwarrior:Unit
     {
     }
 
-    public override string pickAttackType()
+    public override string PickAttackType()
     {
         if(GetAction() == "Mission" || CheckAllUnits() == true)
         {
@@ -19,7 +19,13 @@ class Jumpwarrior:Unit
             SetEquipped(_weapon2);
             return "ranged";
         }
+    }
 
-        
+    public void jump()
+    {
+        if(GetAction() == "mission" & GetDistanceToMission(_gameQuery.ObjectiveQuery()) <= 6)
+            MoveTowardsMission(6);
+        else if(GetAction() == "attack" & Getdistancetotarget(GetTarget()) <= 6)
+            MoveTowardsTarget(6);
     }
 }
