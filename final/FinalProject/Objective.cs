@@ -18,6 +18,7 @@ abstract class Objective
         _xValue = _random.Next(-12, 13);
         _yValue = _random.Next(-12, 13);
         _size = 4;
+        _game = game;
     }
     public double getxValue()
     {

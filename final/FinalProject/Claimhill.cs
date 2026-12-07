@@ -6,7 +6,7 @@ class ClaimHill:Objective
     public override void AssignPoints()
     {
         int Points1 = 0;
-        foreach(Unit u in GetGame().GetArmy("Army1"))
+        foreach(Unit u in GetGame().GetArmy("army1"))
         {
             if(u.getxValue() == getxValue() & u.getyValue() == getyValue())
             {
@@ -14,7 +14,7 @@ class ClaimHill:Objective
             }
         }
         int Points2 = 0;
-        foreach(Unit u in GetGame().GetArmy("Army2"))
+        foreach(Unit u in GetGame().GetArmy("army2"))
         {
             if(u.getxValue() == getxValue() & u.getyValue() == getyValue())
             {

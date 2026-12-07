@@ -185,10 +185,12 @@ class Game
         if(_army1points > _army2points)
         {
             Console.WriteLine($"{_unit1Faction} wins by points");
+            _gameOver = true;
         }
         else if (_army2points > _army1points)
         {
             Console.WriteLine($"{_unit2Faction} wins by points");
+            _gameOver = true;
         }
     }
     public void UpdatePointsArmy1(int points)
