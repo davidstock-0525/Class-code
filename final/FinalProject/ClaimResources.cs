@@ -8,7 +8,7 @@ class ClaimResources:Objective
     public ClaimResources(Game game):base(game)
     {}
 
-    public override int AssignPoints()
+    public override void AssignPoints()
     {
         int PointsEarned = 0;
         foreach (Resources r in _resources)
@@ -18,6 +18,6 @@ class ClaimResources:Objective
                 PointsEarned += 5;
             }
         }
-        return PointsEarned;
+        GetGame().UpdatePointsArmy1(5);
     }
 }

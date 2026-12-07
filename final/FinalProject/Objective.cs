@@ -1,11 +1,17 @@
 using System.ComponentModel;
-
+using System.Runtime.CompilerServices;
 abstract class Objective
 {
     private int _size;
     private double _xValue;
     private double _yValue;
     private Random _random = new Random();
+    private Game _game;
+
+    public Game GetGame()
+    {
+        return _game;
+    }
 
     public Objective(Game game)
     {
