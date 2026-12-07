@@ -15,6 +15,7 @@ class Game
     private int _army1points;
     private int _army2points;
     private List<Cover> _cover;
+    private List<Objective> _missionselect;
 
 
     private Objective _mission;
@@ -24,6 +25,13 @@ class Game
     public bool gameOver()
     {
         return _gameOver;
+    }
+
+    public void missionselect()
+    {
+        int choice = _random.Next(0,2);
+        _missionselect = [new ClaimHill(this), new ClaimResources(this)];
+        _mission = _missionselect[choice];
     }
    
     public void BuildArmyies()
@@ -125,7 +133,6 @@ class Game
     
     public void RunGame()
     {
-        // Army 1 takes its turn
         for (int i = _army1.Count - 1; i >= 0; i--)
         {
             Unit active = _army1[i];
@@ -141,7 +148,6 @@ class Game
             }
         }
 
-        // Check Army 1
         if (_army1health <= 0)
         {
             Console.WriteLine($"{_unit2Faction} wins");
@@ -149,7 +155,6 @@ class Game
             return;
         }
 
-        // Army 2 takes its turn
         for (int i = _army2.Count - 1; i >= 0; i--)
         {
             Unit active = _army2[i];
@@ -165,7 +170,6 @@ class Game
             }
         }
 
-        // Check Army 2
         if (_army2health <= 0)
         {
             Console.WriteLine($"{_unit1Faction} wins");
