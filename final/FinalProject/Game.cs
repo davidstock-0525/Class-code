@@ -18,6 +18,8 @@ class Game
 
 
     private Objective _mission;
+    public Game()
+    {}
 
     public bool gameOver()
     {

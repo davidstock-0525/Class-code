@@ -85,7 +85,7 @@ abstract class Unit
         return Damage;
     }
 
-    Double getxValue()
+    public Double getxValue()
     {
         return _xValue;
     }
@@ -98,6 +98,18 @@ abstract class Unit
     public Unit GetTarget()
     {
         return _target;
+    }
+    public int GetSoldiers()
+    {
+        return _numberOfSoldiers;
+    }
+    public int GetHealthperUnit()
+    {
+        return _healthperunit;
+    }
+    public int GetDamageTaken()
+    {
+        return _damageTaken;
     }
 
     public double Getdistancetotarget(Unit check)

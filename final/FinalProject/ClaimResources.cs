@@ -1,0 +1,23 @@
+using System.Diagnostics.Contracts;
+using System.Runtime.Versioning;
+
+class ClaimResources:Objective
+{
+    private List<Resources> _resources;
+
+    public ClaimResources(Game game):base(game)
+    {}
+
+    public override int AssignPoints()
+    {
+        int PointsEarned = 0;
+        foreach (Resources r in _resources)
+        {
+            if(r.GetxValue() == getxValue() & r.GetyValue() == getyValue())
+            {
+                PointsEarned += 5;
+            }
+        }
+        return PointsEarned;
+    }
+}
