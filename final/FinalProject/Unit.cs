@@ -35,7 +35,7 @@ abstract class Unit
 
     private string _army;
 
-    private string _action = "Attack";
+    private string _action;
     private List<string> _actions = ["Attack", "Manuver", "Mission"];
 
 

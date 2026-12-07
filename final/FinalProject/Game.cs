@@ -31,7 +31,7 @@ class Game
     {
         int choice = _random.Next(0,2);
         _missionselect = [new ClaimHill(this), new ClaimResources(this)];
-        _mission = _missionselect[choice];
+        _mission = _missionselect[0];
     }
    
     public void BuildArmyies()
@@ -146,6 +146,7 @@ class Game
             {
                 active.PickAction();
             }
+
         }
 
         if (_army1health <= 0)
@@ -177,6 +178,13 @@ class Game
             return;
         }
     }
-    public void UpdatePoints()
-    {}
+    public void UpdatePointsArmy1(int points)
+    {
+        _army1points += points;
+    }
+
+    public void UpdatePointsArmy2(int points)
+    {
+        _army2points += points;
+    }
 }

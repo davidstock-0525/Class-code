@@ -4,7 +4,7 @@ class ClaimHill:Objective
     public ClaimHill(Game game):base(game)
     {}
 
-    public override int AssignPoints()
+    public override void AssignPoints()
     {
         CheckUnitPlacement();
         int Points1 = 0;
@@ -24,8 +24,12 @@ class ClaimHill:Objective
             }
         }
         if(Points1 > Points2)
-            return Points1;
+        {
+            _game.UpdatePointsArmy1(Points1);
+        } 
         else
-            return Points2;
+        {
+            _game.UpdatePointsArmy2(Points2);
+        }
     }
 }

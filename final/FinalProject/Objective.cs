@@ -22,9 +22,13 @@ abstract class Objective
     {
         return _yValue;
     }
+    public int GetSize()
+    {
+        return  _size;
+    }
 
     public void CheckUnitPlacement()
     {}
 
-    public abstract int AssignPoints();
+    public abstract void AssignPoints();
 }
