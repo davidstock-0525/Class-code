@@ -6,7 +6,6 @@ class ClaimHill:Objective
 
     public override void AssignPoints()
     {
-        CheckUnitPlacement();
         int Points1 = 0;
         foreach(Unit u in _game.GetArmy("Army1"))
         {

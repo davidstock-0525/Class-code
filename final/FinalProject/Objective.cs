@@ -27,8 +27,5 @@ abstract class Objective
         return  _size;
     }
 
-    public void CheckUnitPlacement()
-    {}
-
     public abstract void AssignPoints();
 }

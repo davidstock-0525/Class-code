@@ -151,7 +151,7 @@ class Game
 
         if (_army1health <= 0)
         {
-            Console.WriteLine($"{_unit2Faction} wins");
+            Console.WriteLine($"{_unit2Faction} wins by kills");
             _gameOver = true;
             return;
         }
@@ -173,9 +173,21 @@ class Game
 
         if (_army2health <= 0)
         {
-            Console.WriteLine($"{_unit1Faction} wins");
+            Console.WriteLine($"{_unit1Faction} wins by kills");
             _gameOver = true;
             return;
+        }
+        for(int i = 0; i < 5; i++)
+        {
+            _mission.AssignPoints();
+        }
+        if(_army1points > _army2points)
+        {
+            Console.WriteLine($"{_unit1Faction} wins by points");
+        }
+        else if (_army2points > _army1points)
+        {
+            Console.WriteLine($"{_unit2Faction} wins by points");
         }
     }
     public void UpdatePointsArmy1(int points)
