@@ -34,6 +34,7 @@ class Game
         _missionselect = [new ClaimHill(this, "Take and hold"), new ClaimResources(this, "Resource Grab")];
         _mission = _missionselect[0];
         Console.WriteLine($"The mission is {_mission.GetName()}");
+        Thread.Sleep(3);
     }
    
     public void BuildArmyies()
@@ -144,6 +145,8 @@ class Game
             {
                 _army1.RemoveAt(i);
                 _army1health -= 1;
+                Console.WriteLine($"{active.GetName()} has fallen");
+                Thread.Sleep(3);
             }
             else
             {
@@ -203,5 +206,14 @@ class Game
     public void UpdatePointsArmy2(int points)
     {
         _army2points += points;
+    }
+
+    public string GetFaction1()
+    {
+        return _unit1Faction;
+    }
+    public string GetFaction2()
+    {
+        return _unit2Faction;
     }
 }

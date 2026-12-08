@@ -214,6 +214,8 @@ abstract class Unit
                 int damage = MakeAttack(_target);
 
                 _target.takedamage(damage * _equpiedWeapon.GetDamage());
+                Console.WriteLine($"{this._name} attacks {_target.GetName()} dealing {damage} damage");
+                Thread.Sleep(3);
             }
             else
             {
@@ -257,7 +259,10 @@ abstract class Unit
         if(options.Count() == 0)
             return;
         int choice = _random.Next(0, options.Count);
-        MakeAttack(options[choice]);
+        int damage = MakeAttack(options[choice]);
+        options[choice].takedamage(damage);
+        Console.WriteLine($"{this._name} attacks {options[choice].GetName()} dealing {damage} damage");
+        Thread.Sleep(3);
     }
 
     public bool CheckSafeMove()
@@ -279,6 +284,10 @@ abstract class Unit
         _numberOfSoldiers--;
     }
 
+    public string GetName()
+    {
+        return _name;
+    }
     public void takedamage(int Damage)
     {
         for (int i = 0; i < Damage; i++)
