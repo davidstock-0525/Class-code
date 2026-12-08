@@ -14,6 +14,11 @@ class Weapon
         _attackModifier = attackmodifier;
         _isMelee = isMelee;
     }
+    
+    public void SetDamage(int damage)
+    {
+        _damage =  damage;
+    }
     public int GetDamage()
     {
         return _damage;

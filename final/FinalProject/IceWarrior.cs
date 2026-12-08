@@ -8,6 +8,15 @@ class IceWarrior:Unit
 
     public override string PickAttackType()
     {
-        return "string";
+        if(Getdistancetotarget(GetTarget()) < _weapon1.GetRange())
+        {
+            SetEquipped(_weapon2);
+            return "Charge";
+        }
+        else
+        {
+            SetEquipped(_weapon1);
+            return "fire";
+        }
     }
 }

@@ -9,8 +9,17 @@ class Sniper:Unit
 
     public override string PickAttackType()
     {
-        SetEquipped(_weapon1);
-        return "Close";
+        if(CheckAllUnits() == true)
+        {
+            SetEquipped(_weapon2);
+            return "far";
+        }
+        else
+        {
+            SetEquipped(_weapon1);
+            return "Close";
+        }
+        
     }
 
 }

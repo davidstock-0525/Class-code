@@ -292,6 +292,10 @@ abstract class Unit
             }
         }
     }
+    public void SetSpeed(int speed)
+    {
+        _speed = speed;
+    }
 
 
     public void SetEquipped(Weapon weapon)

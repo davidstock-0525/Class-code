@@ -7,7 +7,11 @@ class Eolian:Unit
     {}
 
     public void RileUp()
-    {}
+    {
+        SetSpeed(12);
+        _weapon2.SetDamage(5);
+        SetEquipped(_weapon2);
+    }
 
     public override string PickAttackType()
     {

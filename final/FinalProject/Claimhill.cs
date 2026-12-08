@@ -1,6 +1,6 @@
 class ClaimHill:Objective
 {
-    public ClaimHill(Game game):base(game)
+    public ClaimHill(Game game, string name):base(game, name)
     {}
 
     public override void AssignPoints()

@@ -5,7 +5,7 @@ class ClaimResources:Objective
 {
     private List<Resources> _resources;
 
-    public ClaimResources(Game game):base(game)
+    public ClaimResources(Game game, string name):base(game, name)
     {}
 
     public override void AssignPoints()

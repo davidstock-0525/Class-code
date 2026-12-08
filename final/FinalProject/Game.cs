@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Runtime.CompilerServices;
 
 class Game
 {
@@ -30,8 +31,9 @@ class Game
     public void missionselect()
     {
         int choice = _random.Next(0,2);
-        _missionselect = [new ClaimHill(this), new ClaimResources(this)];
+        _missionselect = [new ClaimHill(this, "Take and hold"), new ClaimResources(this, "Resource Grab")];
         _mission = _missionselect[0];
+        Console.WriteLine($"The mission is {_mission.GetName()}");
     }
    
     public void BuildArmyies()
@@ -42,8 +44,8 @@ class Game
         _army1health = 0;
         _army2health = 0;
 
-        _coalition = [new Infantry(this), new Jumpwarrior(this)];
-        _eolians = [new Thrall(this)];
+        _coalition = [new Infantry(this), new Jumpwarrior(this), new Sniper(this)];
+        _eolians = [new Thrall(this), new Eolian(this), new IceWarrior(this)];
 
         int choice = 1;
 
