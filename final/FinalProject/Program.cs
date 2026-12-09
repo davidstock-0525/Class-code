@@ -6,6 +6,7 @@ class Program
     {
         Game game = new Game();
         game.BuildArmyies();
+        game.missionselect();
 
         while (game.gameOver() == false)
         {

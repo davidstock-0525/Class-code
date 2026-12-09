@@ -15,9 +15,6 @@ abstract class Unit
     private Weapon _equpiedWeapon;
     private int _attackNumber;
     private Unit _target;
-    private double _distanceFromTarget;
-    private double _distanceFromObjective;
-    
     private int _speed;
     private int _damageTaken;
     private double _xValue;

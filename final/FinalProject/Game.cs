@@ -136,7 +136,6 @@ class Game
     
     public void RunGame()
     {
-        missionselect();
         for (int i = _army1.Count - 1; i >= 0; i--)
         {
             Unit active = _army1[i];
