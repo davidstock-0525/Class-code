@@ -24,10 +24,14 @@ class ClaimHill:Objective
         if(Points1 > Points2)
         {
             GetGame().UpdatePointsArmy1(Points1);
+            Console.WriteLine($"{GetGame().GetFaction1()} score");
+            Thread.Sleep(3); 
         } 
         else if(Points2 > Points1)
         {
             GetGame().UpdatePointsArmy2(Points2);
+            Console.WriteLine($"{GetGame().GetFaction2()} score");
+            Thread.Sleep(3);
         }
         else
         {
