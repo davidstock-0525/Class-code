@@ -5,7 +5,7 @@ class Infantry:Unit
     Weapon _weapon1 = new Weapon("Rifle", 3, 12, 1, false);
     Weapon _weapon2 = new Weapon("Knife", 2, 0, 1, true);
 
-    public Infantry(Game game):base("Infantry trooper", 10, 3, 6, 2, "Colalition", 5, 1, game)
+    public Infantry(Game game, int cost):base("Infantry trooper", 10, 3, 6, 2, "Colalition", 5, 1, game, cost)
     {
         
     }

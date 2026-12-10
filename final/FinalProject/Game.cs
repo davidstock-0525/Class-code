@@ -15,6 +15,8 @@ class Game
     private bool _gameOver = false;
     private int _army1points;
     private int _army2points;
+    private int _army1cost;
+    private int _army2cost;
     private List<Cover> _cover;
     private List<Objective> _missionselect;
 
@@ -30,13 +32,15 @@ class Game
 
     public void missionselect()
     {
+        
         int choice = _random.Next(0,2);
         _missionselect = [new ClaimHill(this, "Take and hold"), new ClaimResources(this, "Resource Grab")];
         _mission = _missionselect[0];
         Console.WriteLine($"The mission is {_mission.GetName()}");
-        Thread.Sleep(3);
+        Thread.Sleep(3000);
     }
    
+    
     public void BuildArmyies()
     {
         _army1.Clear();
@@ -45,78 +49,98 @@ class Game
         _army1health = 0;
         _army2health = 0;
 
-        _coalition = [new Infantry(this), new Jumpwarrior(this), new Sniper(this)];
-        _eolians = [new Thrall(this), new Eolian(this), new IceWarrior(this)];
+        _army1cost = 0;
+        _army2cost = 0;
 
-        int choice = 1;
+        _coalition = [
+            new Infantry(this, 10),
+            new Jumpwarrior(this, 10),
+            new Sniper(this, 10)
+        ];
 
-        switch (choice)
+        _eolians = [
+            new Thrall(this, 10),
+            new Eolian(this, 10),
+            new IceWarrior(this, 10)
+        ];
+
+        // Randomly select factions
+        int choice = _random.Next(0, 2);
+
+        if (choice == 0)
         {
-            case 1:
-                _unit1Faction = "eolians";
-
-                for (int i = 0; i < 10; i++)
-                {
-                    _army1.Add(new Thrall(this));
-                    _army1health++;
-                }
-                break;
-
-            case 2:
-                _unit1Faction = "Coalition";
-
-                for (int i = 0; i < 5; i++)
-                {
-                    choice = _random.Next(0, 2);
-
-                    if (choice == 0)
-                        _army1.Add(new Infantry(this));
-                    else
-                        _army1.Add(new Jumpwarrior(this));
-
-                    _army1health++;
-                }
-                break;
+            _unit1Faction = "eolians";
+            _unit2Faction = "Coalition";
+        }
+        else
+        {
+            _unit1Faction = "Coalition";
+            _unit2Faction = "eolians";
         }
 
-        switch (_unit1Faction)
+        // Build Army 1
+        List<Unit> army1Types =
+            _unit1Faction == "eolians" ? _eolians : _coalition;
+
+        while (true)
         {
-            case "eolians":
-                _unit2Faction = "Coalition";
+            int unitChoice = _random.Next(0, army1Types.Count);
 
-                for (int i = 0; i < 5; i++)
-                {
-                    choice = _random.Next(0, 2);
+            // Create a new instance of the selected unit type
+            Unit selectedUnit = army1Types[unitChoice];
 
-                    if (choice == 0)
-                        _army2.Add(new Infantry(this));
-                    else
-                        _army2.Add(new Jumpwarrior(this));
+            int cost = selectedUnit.GetPointValue();
 
-                    _army2health++;
-                }
+            if (_army1cost + cost > 100)
                 break;
 
-            case "Coalition":
-                _unit2Faction = "eolians";
+            // Add a new unit of the selected type
+            Unit newUnit = (Unit)Activator.CreateInstance(
+                selectedUnit.GetType(), this, 10
+            );
 
-                for (int i = 0; i < 10; i++)
-                {
-                    _army2.Add(new Thrall(this));
-                    _army2health++;
-                }
-                break;
+            _army1.Add(newUnit);
+            _army1cost += cost;
+            _army1health++;
         }
+
+        // Build Army 2
+        List<Unit> army2Types =
+            _unit2Faction == "eolians" ? _eolians : _coalition;
+
+        while (true)
+        {
+            int unitChoice = _random.Next(0, army2Types.Count);
+
+            Unit selectedUnit = army2Types[unitChoice];
+
+            int cost = selectedUnit.GetPointValue();
+
+            if (_army2cost + cost > 100)
+                break;
+
+            Unit newUnit = (Unit)Activator.CreateInstance(
+                selectedUnit.GetType(), this, 10
+            );
+
+            _army2.Add(newUnit);
+            _army2cost += cost;
+            _army2health++;
+        }
+
         foreach (Unit u in _army1)
-        {
             u.SetArmy("army1");
-        }
 
         foreach (Unit u in _army2)
-        {
             u.SetArmy("army2");
-        }
     }
+
+    public void PrintArmyCost()
+    {
+        Console.WriteLine(_army1cost);
+        Console.WriteLine(_army2cost);
+    }
+
 
     
     public List<Unit> GetArmy(string Army)
@@ -145,7 +169,7 @@ class Game
                 _army1.RemoveAt(i);
                 _army1health -= 1;
                 Console.WriteLine($"{active.GetName()} has fallen");
-                Thread.Sleep(3);
+                Thread.Sleep(3000);
             }
             else
             {
@@ -182,16 +206,14 @@ class Game
             _gameOver = true;
             return;
         }
-        for(int i = 0; i < 5; i++)
-        {
-            _mission.AssignPoints();
-        }
-        if(_army1points > _army2points)
+        _mission.AssignPoints();
+        
+        if(_army1points >= 100)
         {
             Console.WriteLine($"{_unit1Faction} wins by points");
             _gameOver = true;
         }
-        else if (_army2points > _army1points)
+        else if (_army2points >= 100)
         {
             Console.WriteLine($"{_unit2Faction} wins by points");
             _gameOver = true;

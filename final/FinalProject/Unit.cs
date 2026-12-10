@@ -34,10 +34,11 @@ abstract class Unit
 
     private string _action;
     private List<string> _actions = ["Attack", "Manuver", "Mission"];
+    private int _cost;
 
 
     public Unit(string name, int armorClass, int healthperunit, int attackNumber, int speed, string faction,
-    int numberOfSoldiers, int size, Game game)
+    int numberOfSoldiers, int size, Game game, int cost)
     {
         _name = name;
         _healthperunit = healthperunit;
@@ -59,11 +60,16 @@ abstract class Unit
         _faction = faction;
         _size = size;
         _gameQuery = game;
+        _cost = cost;
     }
 
     public void SetArmy(string army)
     {
         _army = army;
+    }
+    public int GetPointValue()
+    {
+        return _cost;
     }
     int MakeAttack(Unit PoorSop)
     {
@@ -179,12 +185,11 @@ abstract class Unit
 
     public void PickAction()
     {
-        if(_action == null)
-        {
-           int choice = _random.Next(0,3); 
-           _action = _actions[choice];
-        }
-        else if (_action == "Attack")
+        int choice = _random.Next(0,3); 
+        _action = _actions[choice];
+        if (_action == "Attack")
+
+    
         {
             List<Unit> enemies = _gameQuery.GetArmy(_army);
 
@@ -198,7 +203,7 @@ abstract class Unit
             }
 
             if (_target == null)
-                return;
+               return;
 
             // Determine which weapon to equip
             PickAttackType();
@@ -212,7 +217,7 @@ abstract class Unit
 
                 _target.takedamage(damage * _equpiedWeapon.GetDamage());
                 Console.WriteLine($"{this._name} attacks {_target.GetName()} dealing {damage} damage");
-                Thread.Sleep(3);
+                Thread.Sleep(3000);
             }
             else
             {
@@ -259,7 +264,7 @@ abstract class Unit
         int damage = MakeAttack(options[choice]);
         options[choice].takedamage(damage);
         Console.WriteLine($"{this._name} attacks {options[choice].GetName()} dealing {damage} damage");
-        Thread.Sleep(3);
+        Thread.Sleep(3000);
     }
 
     public bool CheckSafeMove()

@@ -6,6 +6,8 @@ class Program
     {
         Game game = new Game();
         game.BuildArmyies();
+        game.PrintArmyCost();
+        Thread.Sleep(10000);
         game.missionselect();
 
         while (game.gameOver() == false)
