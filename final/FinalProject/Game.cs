@@ -17,7 +17,6 @@ class Game
     private int _army2points;
     private int _army1cost;
     private int _army2cost;
-    private List<Cover> _cover;
     private List<Objective> _missionselect;
 
 
@@ -34,7 +33,7 @@ class Game
     {
         
         int choice = _random.Next(0,2);
-        _missionselect = [new ClaimHill(this, "Take and hold"), new ClaimResources(this, "Resource Grab")];
+        _missionselect = [new ClaimHill(this, "Take and hold")];
         _mission = _missionselect[0];
         Console.WriteLine($"The mission is {_mission.GetName()}");
         Thread.Sleep(3000);
